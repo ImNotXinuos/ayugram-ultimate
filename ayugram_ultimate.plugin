@@ -6,7 +6,7 @@ from ui.settings import Divider, Header, Text
 __id__ = "ayugram_ultimate"
 __name__ = "AyuGram Ultimate — iOS Edition"
 __description__ = "Просмотр и копирование сведений о SDK AyuGram"
-__author__ = "ImNotXinuos"
+__author__ = "anthysia"
 __version__ = "0.4.0"
 __icon__ = "msg_settings"
 __app_version__ = ">=13.1.1"
