@@ -2,7 +2,7 @@
 
 An iOS-inspired interface customization plugin for AyuGram on Android.
 
-> **Current status: 0.1.1 — compatibility foundation.** The plugin metadata now targets AyuGram 13.1.1+ and the exteraGram plugin SDK baseline. This release is still a settings/plugin shell; it does **not** yet restyle Telegram screens.
+> **Current status: 0.2.0 — chat-list prototype.** The plugin now attempts a reversible 8 dp horizontal inset on the Telegram `RecyclerListView` instances inside `DialogsActivity`. Original padding is restored when the plugin unloads. This is an initial spacing adjustment, not a complete iOS chat-list redesign.
 
 ## Target device
 
@@ -42,11 +42,12 @@ Do not copy the file into a guessed private app directory: package names and imp
 ## Development plan
 
 1. **Compatibility foundation (0.1.1):** plugin metadata, settings page and target version.
-2. **Runtime verification:** inspect the actual 13.1.1 UI classes/method signatures and confirm the plugin engine on-device.
-3. **Chat list:** reversible hooks for row spacing, separators, avatar treatment and search.
-4. **Chat screen:** header, bubbles, reactions, composer and date separators.
-5. **Navigation/settings/profile:** section-by-section UI work.
-6. **Polish:** light/dark palettes, accessibility, performance and regression tests.
+2. **Chat-list prototype (0.2.0):** reversible 8 dp horizontal inset on detected `RecyclerListView` instances inside `DialogsActivity`.
+3. **On-device verification:** confirm the target list is detected on the exact AyuGram 13.1.1 build and check scrolling, folders and tablet/phone layouts.
+4. **Chat list:** refine row spacing, separators, avatar treatment and search.
+5. **Chat screen:** header, bubbles, reactions, composer and date separators.
+6. **Navigation/settings/profile:** section-by-section UI work.
+7. **Polish:** light/dark palettes, accessibility, performance and regression tests.
 
 ## Stability rules
 
