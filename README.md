@@ -2,52 +2,54 @@
 
 An iOS-inspired interface customization plugin for AyuGram on Android.
 
-> **Current status: 0.2.0 — chat-list prototype.** The plugin now attempts a reversible 8 dp horizontal inset on the Telegram `RecyclerListView` instances inside `DialogsActivity`. Original padding is restored when the plugin unloads. This is an initial spacing adjustment, not a complete iOS chat-list redesign.
+> **Current status: 0.2.0 — experimental chat-list prototype.** The plugin attempts a reversible 8 dp horizontal inset on detected Telegram `RecyclerListView` instances inside `DialogsActivity`. This has not yet been verified on a physical AyuGram device and is not a complete iOS chat-list redesign.
 
-## Target device
+## Target
 
 - Client: **AyuGram Android 13.1.1**
 - Android: Android 14+
 - Root: not required
 - Required app variant: **Full** (includes plugin support); Lite does not include the plugin engine
-- Plugin file: `ayugram_ultimate.py`
+- Installable file: **`ayugram_ultimate.plugin`**
 - Plugin ID: `ayugram_ultimate`
 - App compatibility metadata: `>=13.1.1`
 - SDK compatibility metadata: `>=1.4.4.3`
 
 AyuGram 13.1.1 is based on exteraGram 13.1.1. The AyuGram release channel states that the Full build includes plugin support, while Lite does not.
 
-## Goals
+## Installation on Android
 
-- iOS 26-inspired chat list and search
-- iOS-style chat header, message bubbles, reactions and date separators
-- Bottom navigation and grouped settings
-- Profile and context-menu styling
-- Light, dark and automatic appearance
-- Rounded and translucent surfaces
-- Smooth, restrained transitions
+There is no need to look for an “Import” button inside the plugin settings screen. Use the plugin file handoff flow:
 
-The goal is to preserve Telegram/AyuGram functionality and account data while changing presentation.
+1. In AyuGram, open **Preferences → Plugins** and enable the plugin engine.
+2. Open the plugins information/settings screen and enable **Developer mode** if the build asks for it.
+3. Download `ayugram_ultimate.plugin` to your phone.
+4. In Telegram/AyuGram, send that file to **Saved Messages** as a file/document (do not paste its contents as text).
+5. Open the uploaded `.plugin` attachment from Saved Messages.
+6. On the plugin installation screen, tap **Install**, then choose **Enable after installation**.
+7. Open the Plugins section and confirm that **AyuGram Ultimate — iOS Edition** is enabled.
 
-## Install for testing
+If tapping the attachment only opens a text preview, use the attachment menu to open it with AyuGram, or download it first and open it from the file manager. The exact wording of the Android chooser can differ by device.
 
-1. Confirm that the installed AyuGram is the **Full** build based on 13.1.1. The Lite build cannot load plugins.
-2. In AyuGram, open **Preferences → Plugins** and enable the plugin engine.
-3. Enable developer mode in the plugin information/settings screen if the build requires it.
-4. Import `ayugram_ultimate.py` through the plugin manager or the import flow exposed by your build.
-5. Enable **AyuGram Ultimate — iOS Edition**.
+## What the current prototype does
 
-Do not copy the file into a guessed private app directory: package names and import paths can differ between forks/builds.
+- Hooks `org.telegram.ui.DialogsActivity.onResume` through the exteraGram-compatible Python SDK.
+- Looks for `RecyclerListView` instances in the dialogs view tree.
+- Applies an 8 dp minimum horizontal inset.
+- Stores original padding and attempts to restore it when the plugin unloads.
+- Fails closed if the target method or view is unavailable.
+
+**Important:** this hook is experimental. It may not identify the correct list on every AyuGram build, and the visual effect has not been verified on the user's device. Disable the plugin if anything behaves unexpectedly.
 
 ## Development plan
 
-1. **Compatibility foundation (0.1.1):** plugin metadata, settings page and target version.
-2. **Chat-list prototype (0.2.0):** reversible 8 dp horizontal inset on detected `RecyclerListView` instances inside `DialogsActivity`.
-3. **On-device verification:** confirm the target list is detected on the exact AyuGram 13.1.1 build and check scrolling, folders and tablet/phone layouts.
-4. **Chat list:** refine row spacing, separators, avatar treatment and search.
-5. **Chat screen:** header, bubbles, reactions, composer and date separators.
-6. **Navigation/settings/profile:** section-by-section UI work.
-7. **Polish:** light/dark palettes, accessibility, performance and regression tests.
+1. Compatibility foundation and settings.
+2. Chat-list spacing prototype.
+3. On-device verification of the exact AyuGram 13.1.1 build.
+4. Refine row spacing, separators, avatar treatment and search.
+5. Chat screen: header, bubbles, reactions, composer and date separators.
+6. Navigation, settings and profile.
+7. Light/dark palettes, accessibility, performance and regression tests.
 
 ## Stability rules
 
@@ -62,7 +64,7 @@ Do not copy the file into a guessed private app directory: package names and imp
 - [AyuGram release channel](https://t.me/s/AyuGramReleases)
 - [AyuGram FAQ — plugins](https://t.me/s/AyuGramFAQ?before=33)
 - [exteraGram plugin SDK](https://plugins.exteragram.app/docs)
-- [Plugin setup](https://plugins.exteragram.app/docs/setup)
+- [SDK setup](https://plugins.exteragram.app/docs/setup)
 - [Xposed method hooking](https://plugins.exteragram.app/docs/xposed-hooking)
 
 ## License
