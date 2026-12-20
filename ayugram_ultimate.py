@@ -54,6 +54,7 @@ def _copy_report(report):
         from android_utils import copy_to_clipboard
         copy_to_clipboard(report)
     except Exception as exc:
+        # Keep the plugin usable even if this AyuGram build lacks the clipboard helper.
         try:
             from android_utils import log
             log("AyuGram Ultimate: не удалось скопировать отчёт: " + repr(exc))
@@ -91,7 +92,7 @@ class AyuGramUltimatePlugin(BasePlugin):
             Divider(text="Содержимое отчёта"),
             Text(
                 text="Отчёт сформирован. Для копирования нажми верхнюю строку.",
-                subtext="Полный список будет скопирован в буфер обмена.",
+                subtext="Здесь показана краткая подсказка; полный список находится в буфере обмена после нажатия.",
                 icon="msg_settings",
             ),
         ]
