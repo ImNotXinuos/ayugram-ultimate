@@ -39,7 +39,7 @@ def _inspect_runtime():
     except Exception as exc:
         lines.append("DialogsActivity: проверка недоступна: " + repr(exc))
 
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 class AyuGramUltimatePlugin(BasePlugin):
